@@ -41,7 +41,7 @@ module Views
 
       def html_content
         Rails.cache.fetch("#{now_update.cache_key_with_version}-rendered-md") do
-          Commonmarker.to_html(now_update.content, **Rails.application.config.commonmarker)
+          MarkdownProcessor.convert_to_html(now_update.content)
         end
       end
 
