@@ -30,6 +30,6 @@ class PostLinkParser
   end
 
   def parsed_content
-    @parsed_content ||= Commonmarker.parse(post.content)
+    @parsed_content ||= MarkdownProcessor.parse(post.content)
   end
 end

@@ -1,7 +1,9 @@
 default: &default
   options:
     extension:
+      strikethrough: true
       footnotes: true
+      autolink: true
 
 development:
   <<: *default
