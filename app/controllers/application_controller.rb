@@ -1,7 +1,7 @@
 class ApplicationController < ActionController::Base
   include AdminSession
 
-  HTTP_CACHE_TTL = 1.hour.freeze
+  HTTP_CACHE_TTL = 1.day.freeze
 
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
@@ -12,7 +12,6 @@ class ApplicationController < ActionController::Base
   rescue_from ActiveRecord::RecordNotFound, with: -> { redirect_to :root }
 
   before_action :skip_session_cookie, unless: :admin?
-  before_action :enable_http_caching, unless: :admin?
 
   private
 

@@ -9,6 +9,7 @@ Rails.application.routes.draw do
 
   resources :posts, param: :handle, only: %i[index show]
   resources :now, only: :index
+  resources :trips, only: :index
 
   namespace :admin do
     resources :posts, param: :handle
@@ -19,6 +20,10 @@ Rails.application.routes.draw do
       end
     end
     root to: "admin/posts#index"
+  end
+
+  namespace :api do
+    resources :trips, only: %i[create destroy]
   end
 
   mount Marksmith::Engine => Marksmith.configuration.mount_path
