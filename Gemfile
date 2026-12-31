@@ -5,11 +5,11 @@ ruby "4.0.10"
 gem "bcrypt", "~> 3.1.21"
 gem "bootsnap", require: false
 gem "commonmarker"
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 2.0"
 gem "importmap-rails"
 gem "jbuilder"
 gem "jwt"
-gem "pagy", "~> 43.6.1"
+gem "pagy", "~> 43.8"
 gem "pg", "~> 1.1"
 gem "phlex-rails"
 gem "propshaft"
@@ -45,4 +45,4 @@ group :development do
 end
 
 gem "aws-sdk-s3", require: false
-gem "marksmith", "~> 0.5.1"
+gem "marksmith", "~> 1.0"
